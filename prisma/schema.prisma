@@ -1,0 +1,59 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id            String        @id @default(cuid())
+  name          String?
+  email         String?       @unique
+  password      String?
+  role          String        @default("STUDENT") // ADMIN, COUNSELOR, STUDENT
+  leadsAssigned Lead[]        @relation("CounselorLeads")
+  applications  Application[]
+  visas         Visa[]
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+}
+
+model Lead {
+  id           String   @id @default(cuid())
+  name         String
+  email        String
+  phone        String?
+  source       String?  // e.g. "Website Form", "Referral"
+  score        Int      @default(0)
+  stage        String   @default("NEW_LEAD") // NEW_LEAD, CONTACTED, COUNSELING, APPLICATION, OFFER, VISA, DEPARTED, CLOSED_LOST
+  notes        String?
+  assignedTo   User?    @relation("CounselorLeads", fields: [assignedToId], references: [id])
+  assignedToId String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Application {
+  id           String    @id @default(cuid())
+  university   String
+  course       String
+  stage        String    @default("DRAFT") // DRAFT, SUBMITTED, UNDER_REVIEW, OFFER_RECEIVED, DEPOSIT_PENDING, FINALIZED
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  student      User      @relation(fields: [studentId], references: [id])
+  studentId    String
+}
+
+model Visa {
+  id           String    @id @default(cuid())
+  country      String
+  stage        String    @default("IN_PREPARATION") // IN_PREPARATION, SUBMITTED, BIOMETRICS_DONE, INTERVIEW_DONE, APPROVED, REFUSED, REFILED
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  student      User      @relation(fields: [studentId], references: [id])
+  studentId    String
+}
