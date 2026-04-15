@@ -176,10 +176,10 @@ export default function LeadsClient({ initialLeads, currentStage }: { initialLea
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                         <div className="flex items-center justify-end gap-3">
-                          <button className="text-slate-600 hover:text-slate-900 flex items-center gap-1 font-semibold transition-colors">
+                          <Link href={`/dashboard/counselor/leads/${lead.id}`} className="text-slate-600 hover:text-slate-900 flex items-center gap-1 font-semibold transition-colors">
                             <ExternalLink className="h-4 w-4" />
                             Profile
-                          </button>
+                          </Link>
                           
                           {!isLastStage && (
                             <button
