@@ -64,7 +64,7 @@ export default async function AdminCounselorsPage() {
             </tr>
           </thead>
           <tbody className="bg-white divide-y divide-gray-200">
-            {counselors.map((counselor) => (
+            {counselors.map((counselor: any) => (
               <tr key={counselor.id} className="hover:bg-gray-50 transition-colors">
                 <td className="px-6 py-4 whitespace-nowrap">
                   <div className="flex items-center">
